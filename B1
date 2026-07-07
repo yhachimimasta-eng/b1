@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoEntrepreneur Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config={theme:{extend:{colors:{dark:'#2C2A28',mid:'#6B5A4D',copper:'#B87333',sand:'#E7D4C2',cream:'#FBF4EE'},fontFamily:{cairo:['Cairo','sans-serif']}}}}
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Cairo',sans-serif;background:#FBF4EE;color:#2C2A28}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#E7D4C2}::-webkit-scrollbar-thumb{background:#B87333;border-radius:3px}
+        .login-bg{background:linear-gradient(135deg,#2C2A28 0%,#6B5A4D 50%,#2C2A28 100%);min-height:100vh;position:relative;overflow:hidden}
+        .login-bg::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(184,115,51,0.15) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(231,212,194,0.08) 0%,transparent 40%);animation:bgP 8s ease-in-out infinite alternate}
+        @keyframes bgP{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-2%,-2%) scale(1.05)}}
+        .login-card{background:rgba(251,244,238,0.95);backdrop-filter:blur(20px);border:1px solid rgba(184,115,51,0.2);box-shadow:0 25px 60px rgba(0,0,0,0.4)}
+        .login-input{background:#FBF4EE;border:1.5px solid #E7D4C2;transition:all .3s}
+        .login-input:focus{border-color:#B87333;box-shadow:0 0 0 3px rgba(184,115,51,0.15);outline:none}
+        .btn-copper{background:linear-gradient(135deg,#B87333,#9A5F2A);color:#FBF4EE;transition:all .3s;position:relative;overflow:hidden}
+        .btn-copper::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transition:left .5s}
+        .btn-copper:hover::after{left:100%}.btn-copper:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(184,115,51,0.4)}
+        .sidebar{background:linear-gradient(180deg,#2C2A28 0%,#1a1918 100%);width:280px;min-height:100vh;position:fixed;right:0;top:0;z-index:40;transition:transform .3s;box-shadow:-4px 0 20px rgba(0,0,0,0.2)}
+        .sidebar-link{display:flex;align-items:center;gap:12px;padding:12px 24px;color:#E7D4C2;transition:all .25s;border-right:3px solid transparent;cursor:pointer;font-size:14px}
+        .sidebar-link:hover{background:rgba(184,115,51,0.1);color:#B87333}
+        .sidebar-link.active{background:rgba(184,115,51,0.15);color:#B87333;border-right-color:#B87333}
+        .sidebar-link i{width:22px;text-align:center;font-size:16px}
+        .main-content{margin-right:280px;min-height:100vh}
+        .top-bar{background:rgba(251,244,238,0.9);backdrop-filter:blur(10px);border-bottom:1px solid #E7D4C2;padding:16px 32px;position:sticky;top:0;z-index:30}
+        .stat-card{background:white;border:1px solid #E7D4C2;border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden}
+        .stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+        .data-card{background:white;border:1px solid #E7D4C2;border-radius:16px;overflow:hidden}
+        .data-card-header{padding:20px 24px;border-bottom:1px solid #E7D4C2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th{background:#F5EDE5;padding:14px 20px;text-align:right;font-weight:600;font-size:13px;color:#6B5A4D;white-space:nowrap}
+        .data-table td{padding:14px 20px;border-bottom:1px solid #F5EDE5;font-size:13px;white-space:nowrap}
+        .data-table tr:hover td{background:rgba(184,115,51,0.03)}
+        .data-table tr:last-child td{border-bottom:none}
+        .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+        .badge-active{background:#E8F5E9;color:#2E7D32}.badge-pending{background:#FFF3E0;color:#E65100}
+        .badge-expired{background:#FFEBEE;color:#C62828}.badge-paid{background:#E8F5E9;color:#2E7D32}
+        .badge-late{background:#FFEBEE;color:#C62828}.badge-waiting{background:#FFF3E0;color:#E65100}
+        .modal-overlay{position:fixed;inset:0;background:rgba(44,42,40,0.6);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+        .modal-overlay.show{display:flex}
+        .modal-box{background:#FBF4EE;border-radius:20px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;border:1px solid #E7D4C2;box-shadow:0 30px 80px rgba(0,0,0,0.3);animation:mIn .3s ease}
+        @keyframes mIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        .form-input{width:100%;padding:10px 14px;background:white;border:1.5px solid #E7D4C2;border-radius:10px;font-family:'Cairo',sans-serif;font-size:13px;color:#2C2A28;transition:all .3s}
+        .form-input:focus{border-color:#B87333;box-shadow:0 0 0 3px rgba(184,115,51,0.12);outline:none}
+        .form-label{display:block;font-size:13px;font-weight:600;color:#6B5A4D;margin-bottom:6px}
+        .toast-container{position:fixed;top:20px;left:20px;z-index:200;display:flex;flex-direction:column;gap:10px}
+        .toast{padding:16px 24px;border-radius:12px;color:#FBF4EE;font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,0.2);animation:tIn .4s ease,tOut .4s ease 4s forwards;display:flex;align-items:center;gap:10px;max-width:400px}
+        .toast-success{background:linear-gradient(135deg,#2E7D32,#1B5E20)}.toast-warning{background:linear-gradient(135deg,#E65100,#BF360C)}
+        .toast-error{background:linear-gradient(135deg,#C62828,#8E0000)}.toast-info{background:linear-gradient(135deg,#B87333,#9A5F2A)}
+        @keyframes tIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes tOut{from{opacity:1}to{opacity:0;transform:translateY(-10px)}}
+        .countdown-box{background:linear-gradient(135deg,rgba(184,115,51,0.1),rgba(184,115,51,0.05));border:1.5px solid rgba(184,115,51,0.3);border-radius:14px;padding:16px 20px}
+        .countdown-num{font-size:28px;font-weight:800;color:#B87333;line-height:1}.countdown-label{font-size:11px;color:#6B5A4D;font-weight:500}
+        .notif-dot{width:8px;height:8px;background:#C62828;border-radius:50%;position:absolute;top:-2px;left:-2px;animation:nP 2s infinite}
+        @keyframes nP{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+        .notif-item{padding:16px 20px;border-bottom:1px solid #F5EDE5;transition:background .2s;cursor:pointer}
+        .notif-item:hover{background:rgba(184,115,51,0.04)}.notif-item.unread{border-right:3px solid #B87333}
+        .fade-in{animation:fIn .5s ease}@keyframes fIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+        .tab-content{display:none}.tab-content.active{display:block}
+        @media(max-width:1024px){.sidebar{transform:translateX(100%)}.sidebar.open{transform:translateX(0)}.main-content{margin-right:0}}
+        .notif-dropdown{position:absolute;top:100%;left:0;width:380px;background:white;border:1px solid #E7D4C2;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,0.12);z-index:50;display:none;max-height:450px;overflow-y:auto}
+        .notif-dropdown.show{display:block}
+        .btn-outline{border:1.5px solid #B87333;color:#B87333;padding:10px 20px;border-radius:10px;font-family:'Cairo';font-weight:600;font-size:13px;cursor:pointer;transition:all .3s;background:transparent}
+        .btn-outline:hover{background:#B87333;color:#FBF4EE}
+        .btn-sm{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .3s;border:none;font-family:'Cairo'}
+        .warning-banner{background:linear-gradient(135deg,#FFF3E0,#FFE0B2);border:1px solid #FFB74D;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px}
+        .danger-banner{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);border:1px solid #EF9A9A;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px}
+        .success-banner{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:1px solid #A5D6A7;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px}
+        .info-grid-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F5EDE5}.info-grid-item:last-child{border-bottom:none}
+        .empty-state{text-align:center;padding:60px 20px;color:#6B5A4D}.empty-state i{font-size:48px;color:#E7D4C2;margin-bottom:16px}
+        .progress-bar-bg{background:#F5EDE5;border-radius:10px;height:10px;overflow:hidden}
+        .progress-bar-fill{height:100%;border-radius:10px;transition:width .8s ease}
+        .revenue-input-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #F5EDE5}.revenue-input-row:last-child{border-bottom:none}
+        .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+        .calendar-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;font-weight:500;cursor:default;transition:all .2s}
+        .calendar-day.has-deadline{background:rgba(184,115,51,0.12);color:#B87333;font-weight:700;cursor:pointer}
+        .calendar-day.has-deadline:hover{background:rgba(184,115,51,0.25);transform:scale(1.08)}
+        .calendar-day.today{border:2px solid #B87333}.calendar-day.empty{opacity:.2}
+        .calendar-day-header{font-size:10px;font-weight:700;color:#6B5A4D;text-align:center;padding:6px 0}
+        .sim-result{background:linear-gradient(135deg,rgba(184,115,51,0.08),rgba(184,115,51,0.03));border:1.5px solid rgba(184,115,51,0.25);border-radius:14px;padding:20px}
+        .receipt-box{border:2px dashed #E7D4C2;border-radius:16px;padding:30px;max-width:500px;margin:0 auto;background:white}
+        @media(max-width:640px){.notif-dropdown{width:300px;left:-60px}.top-bar{padding:12px 16px}.revenue-input-row{flex-wrap:wrap}.revenue-input-row .w-24{width:100%}.countdown-num{font-size:20px}}
+        @media print{.sidebar,.top-bar,.no-print{display:none!important}.main-content{margin:0!important}body{background:white!important}.receipt-box{border:1px solid #333!important}}
+    </style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- صفحة الدخول -->
+<div id="loginPage" class="login-bg flex items-center justify-center">
+    <div class="login-card rounded-2xl p-10 w-full max-w-md relative z-10">
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-copper to-mid flex items-center justify-center"><i class="fas fa-file-invoice-dollar text-2xl text-cream"></i></div>
+            <h1 class="text-2xl font-bold text-dark">AutoEntrepreneur Pro</h1>
+            <p class="text-mid text-sm mt-1">منصة تسيير التصريحات الضريبية</p>
+        </div>
+        <form onsubmit="return handleLogin(event)">
+            <div class="mb-5"><label class="form-label">البريد الإلكتروني</label><input type="email" id="loginEmail" class="login-input w-full px-4 py-3 rounded-xl text-sm" placeholder="example@email.com" required></div>
+            <div class="mb-6"><label class="form-label">كلمة المرور</label><div class="relative"><input type="password" id="loginPassword" class="login-input w-full px-4 py-3 rounded-xl text-sm" placeholder="كلمة المرور" required><button type="button" onclick="togglePwd()" class="absolute left-3 top-1/2 -translate-y-1/2 text-mid hover:text-copper"><i class="fas fa-eye" id="eyeIc"></i></button></div></div>
+            <button type="submit" class="btn-copper w-full py-3.5 rounded-xl font-bold text-sm"><i class="fas fa-sign-in-alt ml-2"></i> تسجيل الدخول</button>
+        </form>
+        <div class="mt-6 p-4 rounded-xl bg-sand/50 border border-sand">
+            <p class="text-xs font-bold text-mid mb-2"><i class="fas fa-info-circle ml-1"></i> حسابات تجريبية:</p>
+            <p class="text-xs text-dark/70">المدير: admin@aepro.ma / admin123</p>
+            <p class="text-xs text-dark/70">زبون: ahmed@email.com / ahmed123</p>
+        </div>
+    </div>
+</div>
+
+<!-- لوحة المدير -->
+<div id="adminDashboard" class="hidden">
+    <aside class="sidebar" id="adminSidebar">
+        <div class="p-6 border-b border-white/10"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-copper to-mid flex items-center justify-center"><i class="fas fa-file-invoice-dollar text-cream text-sm"></i></div><div><h2 class="text-cream font-bold text-sm">AutoEntrepreneur Pro</h2><span class="text-mid text-xs">لوحة الإدارة</span></div></div></div>
+        <nav class="py-4">
+            <div class="px-6 mb-2 text-mid text-xs font-bold tracking-wider">الرئيسية</div>
+            <div class="sidebar-link active" onclick="switchATab('overview',this)"><i class="fas fa-th-large"></i> نظرة عامة</div>
+            <div class="px-6 mt-4 mb-2 text-mid text-xs font-bold tracking-wider">إدارة</div>
+            <div class="sidebar-link" onclick="switchATab('clients',this)"><i class="fas fa-users"></i> الزبائن</div>
+            <div class="sidebar-link" onclick="switchATab('addClient',this)"><i class="fas fa-user-plus"></i> إضافة زبون</div>
+            <div class="sidebar-link" onclick="switchATab('subscriptions',this)"><i class="fas fa-credit-card"></i> الاشتراكات</div>
+            <div class="sidebar-link" onclick="switchATab('declarations',this)"><i class="fas fa-file-alt"></i> التصريحات</div>
+            <div class="px-6 mt-4 mb-2 text-mid text-xs font-bold tracking-wider">معلومات</div>
+            <div class="sidebar-link" onclick="switchATab('law',this)"><i class="fas fa-gavel"></i> القانون</div>
+        </nav>
+        <div class="absolute bottom-0 right-0 left-0 p-6 border-t border-white/10">
+            <div class="flex items-center gap-3 mb-4"><div class="w-9 h-9 rounded-full bg-copper/20 flex items-center justify-center"><i class="fas fa-user-shield text-copper text-sm"></i></div><div><p class="text-cream text-sm font-semibold">المدير</p><p class="text-mid text-xs">admin@aepro.ma</p></div></div>
+            <button onclick="handleLogout()" class="w-full py-2 rounded-lg border border-white/10 text-mid text-xs hover:border-copper hover:text-copper transition flex items-center justify-center gap-2"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+    </aside>
+    <div class="main-content">
+        <div class="top-bar flex items-center justify-between">
+            <div class="flex items-center gap-4"><button onclick="document.getElementById('adminSidebar').classList.toggle('open')" class="lg:hidden text-mid hover:text-copper"><i class="fas fa-bars text-xl"></i></button><div><h2 class="text-dark font-bold text-lg" id="aTitle">نظرة عامة</h2><p class="text-mid text-xs" id="aSub">مرحباً بك</p></div></div>
+            <div class="flex items-center gap-5">
+                <div class="relative"><button onclick="toggleDD('aND')" class="relative text-mid hover:text-copper"><i class="fas fa-bell text-lg"></i><span class="notif-dot" id="aNDot" style="display:none"></span></button><div class="notif-dropdown" id="aND"><div class="p-4 border-b border-sand flex justify-between items-center"><h4 class="font-bold text-sm text-dark">الإشعارات</h4><button onclick="clearAN()" class="text-xs text-copper hover:underline">مسح الكل</button></div><div id="aNList"></div></div></div>
+                <div class="w-px h-8 bg-sand"></div><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-copper/15 flex items-center justify-center"><i class="fas fa-user-shield text-copper text-xs"></i></div><span class="text-sm font-semibold text-dark hidden sm:block">المدير</span></div>
+            </div>
+        </div>
+        <div class="p-6 lg:p-8">
+            <div class="tab-content active fade-in" id="a-overview"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="aStats"></div><div class="data-card mb-6"><div class="data-card-header"><h3 class="font-bold text-dark">آخر الاشتراكات</h3></div><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الزبون</th><th>الخطة</th><th>البداية</th><th>النهاية</th><th>الحالة</th></tr></thead><tbody id="aRecentSubs"></tbody></table></div></div><div id="aAlerts"></div></div>
+            <div class="tab-content fade-in" id="a-clients"><div class="flex flex-wrap items-center justify-between gap-4 mb-6"><div class="relative"><i class="fas fa-search absolute right-3 top-1/2 -translate-y-1/2 text-mid text-sm"></i><input type="text" id="cSearch" oninput="renderClients()" placeholder="بحث..." class="form-input pr-10 w-72"></div><button onclick="switchATab('addClient',document.querySelectorAll('#adminSidebar .sidebar-link')[3])" class="btn-copper px-5 py-2.5 rounded-xl text-sm font-semibold"><i class="fas fa-plus ml-2"></i> إضافة زبون</button></div><div class="data-card"><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الاسم</th><th>CIN</th><th>الهاتف</th><th>النشاط</th><th>الاشتراك</th><th>إجراءات</th></tr></thead><tbody id="cTbl"></tbody></table></div></div></div>
+            <div class="tab-content fade-in" id="a-addClient"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-user-plus text-copper ml-2"></i>إضافة مقاول ذاتي</h3></div><form id="addForm" onsubmit="return addClient(event)" class="p-6"><h4 class="font-bold text-mid text-sm mb-4"><i class="fas fa-user ml-1"></i> شخصية</h4><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"><div><label class="form-label">اللقب</label><input type="text" name="ln" class="form-input" required></div><div><label class="form-label">الاسم</label><input type="text" name="fn" class="form-input" required></div><div><label class="form-label">CIN</label><input type="text" name="cin" class="form-input" required></div><div><label class="form-label">تاريخ الميلاد</label><input type="date" name="bd" class="form-input" required></div><div><label class="form-label">مكان الميلاد</label><input type="text" name="bp" class="form-input" required></div><div><label class="form-label">الجنسية</label><input type="text" name="nat" class="form-input" value="مغربي"></div><div class="md:col-span-2"><label class="form-label">العنوان</label><input type="text" name="addr" class="form-input" required></div><div><label class="form-label">الهاتف</label><input type="tel" name="ph" class="form-input" required></div><div><label class="form-label">البريد</label><input type="email" name="em" class="form-input" required></div></div><h4 class="font-bold text-mid text-sm mb-4"><i class="fas fa-id-card ml-1"></i> المقاول الذاتي</h4><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"><div><label class="form-label">رقم بطاقة AE</label><input type="text" name="aeCard" class="form-input" required></div><div><label class="form-label">تاريخ التسجيل</label><input type="date" name="aeReg" class="form-input" required></div><div><label class="form-label">تاريخ الانتهاء</label><input type="date" name="aeExp" class="form-input" required></div><div><label class="form-label">النشاط</label><input type="text" name="act" class="form-input" required></div><div><label class="form-label">رقم IF</label><input type="text" name="ifN" class="form-input" required></div><div><label class="form-label">مركز الضرائب</label><input type="text" name="taxC" class="form-input" required></div><div><label class="form-label">CNSS</label><input type="text" name="cnss" class="form-input" required></div><div><label class="form-label">نظام الضريبة</label><select name="taxSys" class="form-input"><option value="المنصة">المنصة (1%)</option><option value="الحصة">الحصة (0.5%)</option></select></div><div><label class="form-label">رقم الأعمال المقدر</label><input type="number" name="estRev" class="form-input" placeholder="500000"></div></div><h4 class="font-bold text-mid text-sm mb-4"><i class="fas fa-key ml-1"></i> الاشتراك</h4><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"><div><label class="form-label">كلمة المرور</label><input type="text" name="pwd" class="form-input" required></div><div><label class="form-label">المدة</label><select name="dur" class="form-input" onchange="updSP(this)"><option value="3">3 أشهر — 600</option><option value="6" selected>6 أشهر — 1,200</option><option value="12">12 شهر — 2,000</option></select></div><div><label class="form-label">المبلغ</label><input type="text" id="spInp" class="form-input" value="1,200" readonly></div></div><div class="flex items-center gap-3 pt-4 border-t border-sand"><button type="submit" class="btn-copper px-8 py-3 rounded-xl text-sm font-bold"><i class="fas fa-save ml-2"></i> حفظ</button><button type="reset" class="btn-outline" onclick="updSP(document.querySelector('[name=dur]'))">مسح</button></div></form></div></div>
+            <div class="tab-content fade-in" id="a-subscriptions"><div class="data-card"><div class="data-card-header flex-wrap gap-3"><h3 class="font-bold text-dark">الاشتراكات</h3><div class="flex gap-2"><button onclick="renderSubs('all')" class="btn-sm bg-dark text-cream" id="fsA">الكل</button><button onclick="renderSubs('active')" class="btn-sm bg-sand text-mid" id="fsAc">نشط</button><button onclick="renderSubs('expiring')" class="btn-sm bg-sand text-mid" id="fsEx">قارب الانتهاء</button><button onclick="renderSubs('expired')" class="btn-sm bg-sand text-mid" id="fsXd">منتهي</button></div></div><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الزبون</th><th>الخطة</th><th>المبلغ</th><th>البداية</th><th>النهاية</th><th>الأيام</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="sTbl"></tbody></table></div></div></div>
+            <div class="tab-content fade-in" id="a-declarations"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark">متابعة التصريحات</h3></div><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الزبون</th><th>الربع</th><th>الاستحقاق</th><th>رقم الأعمال</th><th>الضريبة</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="dTbl"></tbody></table></div></div></div>
+            <div class="tab-content fade-in" id="a-law"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-gavel text-copper ml-2"></i>القانون</h3></div><div class="p-6 space-y-4 text-sm text-dark/80"><div class="p-4 rounded-xl bg-sand/50 border border-sand"><h4 class="font-bold text-copper mb-2">القانون 114-13</h4><p>المتعلق بالمقاول الذاتي، الظهير 1.15.49 بتاريخ 24 فبراير 2015.</p></div><div class="p-4 rounded-xl bg-sand/50 border border-sand"><h4 class="font-bold text-copper mb-2">المادة 2</h4><p>شخص طبيعي يمارس نشاطاً مهنياً لحسابه بشرط عدم تجاوز 500,000 درهم سنوياً.</p></div></div></div><div class="space-y-6"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-percentage text-copper ml-2"></i>الأعباء</h3></div><div class="p-6 space-y-3"><div class="flex justify-between items-center p-3 rounded-lg bg-cream"><span class="text-sm font-semibold">المنصة</span><span class="badge badge-active">1%</span></div><div class="flex justify-between items-center p-3 rounded-lg bg-cream"><span class="text-sm font-semibold">الحصة</span><span class="badge badge-pending">0.5%</span></div></div></div><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-exclamation-triangle text-red-600 ml-2"></i>العقوبات</h3></div><div class="p-6 space-y-3 text-sm"><div class="danger-banner"><i class="fas fa-times-circle text-red-600 text-lg"></i><div><strong>تأخير:</strong> غرامة 15% وحد أدنى 500 درهم.</div></div><div class="warning-banner"><i class="fas fa-exclamation-circle text-orange-600 text-lg"></i><div><strong>تجاوز 500,000:</strong> انتقال إجباري للضريبة العامة.</div></div></div></div></div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- لوحة الزبون -->
+<div id="clientDashboard" class="hidden">
+    <aside class="sidebar" id="clientSidebar">
+        <div class="p-6 border-b border-white/10"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-copper to-mid flex items-center justify-center"><i class="fas fa-file-invoice-dollar text-cream text-sm"></i></div><div><h2 class="text-cream font-bold text-sm">AutoEntrepreneur Pro</h2><span class="text-mid text-xs">مساحتك</span></div></div></div>
+        <nav class="py-4">
+            <div class="sidebar-link active" onclick="switchCTab('overview',this)"><i class="fas fa-th-large"></i> نظرة عامة</div>
+            <div class="sidebar-link" onclick="switchCTab('decls',this)"><i class="fas fa-file-alt"></i> التصريحات</div>
+            <div class="sidebar-link" onclick="switchCTab('cal',this)"><i class="fas fa-calendar"></i> التقويم</div>
+            <div class="sidebar-link" onclick="switchCTab('sim',this)"><i class="fas fa-calculator"></i> محاكاة الضريبة</div>
+            <div class="sidebar-link" onclick="switchCTab('receipts',this)"><i class="fas fa-receipt"></i> وصول الأداء</div>
+            <div class="sidebar-link" onclick="switchCTab('info',this)"><i class="fas fa-user"></i> معلوماتي</div>
+            <div class="sidebar-link" onclick="switchCTab('pwd',this)"><i class="fas fa-lock"></i> كلمة المرور</div>
+            <div class="sidebar-link" onclick="switchCTab('contact',this)"><i class="fas fa-envelope"></i> الاتصال بالإدارة</div>
+            <div class="sidebar-link" onclick="switchCTab('law',this)"><i class="fas fa-gavel"></i> القانون</div>
+        </nav>
+        <div class="absolute bottom-0 right-0 left-0 p-6 border-t border-white/10">
+            <div class="flex items-center gap-3 mb-4"><div class="w-9 h-9 rounded-full bg-copper/20 flex items-center justify-center"><i class="fas fa-user text-copper text-sm"></i></div><div><p class="text-cream text-sm font-semibold" id="csN">—</p><p class="text-mid text-xs" id="csE">—</p></div></div>
+            <button onclick="handleLogout()" class="w-full py-2 rounded-lg border border-white/10 text-mid text-xs hover:border-copper hover:text-copper transition flex items-center justify-center gap-2"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+    </aside>
+    <div class="main-content">
+        <div class="top-bar flex items-center justify-between">
+            <div class="flex items-center gap-4"><button onclick="document.getElementById('clientSidebar').classList.toggle('open')" class="lg:hidden text-mid hover:text-copper"><i class="fas fa-bars text-xl"></i></button><div><h2 class="text-dark font-bold text-lg" id="cTitle">نظرة عامة</h2><p class="text-mid text-xs" id="cSub">مرحباً بك</p></div></div>
+            <div class="relative"><button onclick="toggleDD('cND')" class="relative text-mid hover:text-copper"><i class="fas fa-bell text-lg"></i><span class="notif-dot" id="cNDot" style="display:none"></span></button><div class="notif-dropdown" id="cND"><div class="p-4 border-b border-sand"><h4 class="font-bold text-sm text-dark">الإشعارات</h4></div><div id="cNList"></div></div></div>
+        </div>
+        <div class="p-6 lg:p-8">
+            <div class="tab-content active fade-in" id="c-overview">
+                <div id="cAlert" class="mb-6"></div>
+                <div class="countdown-box mb-6"><div class="flex items-center justify-between flex-wrap gap-4"><div class="flex items-center gap-3"><i class="fas fa-hourglass-half text-copper text-xl"></i><div><p class="font-bold text-dark text-sm">الوقت المتبقي لانتهاء الاشتراك</p><p class="text-mid text-xs" id="cDates">—</p></div></div><div class="flex gap-4"><div class="text-center"><div class="countdown-num" id="cdD">--</div><div class="countdown-label">يوم</div></div><div class="text-center"><div class="countdown-num" id="cdH">--</div><div class="countdown-label">ساعة</div></div><div class="text-center"><div class="countdown-num" id="cdM">--</div><div class="countdown-label">دقيقة</div></div><div class="text-center"><div class="countdown-num" id="cdS">--</div><div class="countdown-label">ثانية</div></div></div></div></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6" id="cStats"></div>
+                <div class="data-card mb-6"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-chart-bar text-copper ml-2"></i>رسم بياني</h3></div><div class="p-6"><canvas id="chart" height="220"></canvas></div></div>
+                <div class="data-card mb-6"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-tachometer-alt text-copper ml-2"></i>تقدم السقف السنوي</h3></div><div class="p-6"><div class="flex justify-between text-sm mb-2"><span class="text-mid">المصرح به</span><span class="font-bold text-dark" id="cRevU">0</span></div><div class="progress-bar-bg mb-2"><div class="progress-bar-fill bg-gradient-to-l from-copper to-mid" id="cRevB" style="width:0%"></div></div><div class="flex justify-between text-xs text-mid"><span>0</span><span>السقف: 500,000 درهم</span></div></div></div>
+                <div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark">آخر التصريحات</h3></div><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>التصريح</th><th>الربع</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody id="cLastD"></tbody></table></div></div>
+            </div>
+            <div class="tab-content fade-in" id="c-decls">
+                <div class="data-card mb-6"><div class="data-card-header"><h3 class="font-bold text-dark">تسجيل رقم الأعمال</h3></div><div class="p-6" id="cDForm"></div></div>
+                <div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark">سجل التصريحات</h3></div><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>السنة</th><th>الربع</th><th>رقم الأعمال</th><th>الضريبة</th><th>الاستحقاق</th><th>الأداء</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="cDTbl"></tbody></table></div></div>
+            </div>
+            <div class="tab-content fade-in" id="c-cal">
+                <div class="data-card mb-6"><div class="data-card-header"><h3 class="font-bold text-dark" id="calT">التقويم — 2025</h3><div class="flex gap-2 items-center"><button onclick="chgCal(-1)" class="btn-sm bg-sand text-mid hover:bg-copper hover:text-cream"><i class="fas fa-chevron-right"></i></button><span class="text-sm font-bold text-dark px-2" id="calY">2025</span><button onclick="chgCal(1)" class="btn-sm bg-sand text-mid hover:bg-copper hover:text-cream"><i class="fas fa-chevron-left"></i></button></div></div><div class="p-6" id="calG"></div></div>
+                <div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark">المواعيد القادمة</h3></div><div class="p-6" id="upDL"></div></div>
+            </div>
+            <div class="tab-content fade-in" id="c-sim">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-calculator text-copper ml-2"></i>محاكاة الضريبة</h3></div><div class="p-6">
+                        <p class="text-sm text-mid mb-6">أدخل رقم الأعمال لمعرفة الضريبة المستحقة.</p>
+                        <div class="mb-4"><label class="form-label">نظام الضريبة</label><select id="simSys" class="form-input" onchange="runSim()"><option value="المنصة">المنصة (1%)</option><option value="الحصة">الحصة (0.5%)</option></select></div>
+                        <div class="mb-4"><label class="form-label">رقم الأعمال السنوي (درهم)</label><input type="number" id="simRev" class="form-input" placeholder="300000" oninput="runSim()"></div>
+                        <div class="mb-6"><label class="form-label">المصاريف القابلة للخصم (درهم) — للحصة</label><input type="number" id="simExp" class="form-input" placeholder="50000" oninput="runSim()"></div>
+                        <div class="sim-result" id="simRes"><p class="text-center text-mid text-sm">أدخل رقم الأعمال</p></div>
+                    </div></div>
+                    <div class="space-y-6">
+                        <div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-balance-scale text-copper ml-2"></i>مقارنة النظامين</h3></div><div class="p-6" id="simCmp"><p class="text-center text-mid text-sm">أدخل رقم الأعمال</p></div></div>
+                        <div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-lightbulb text-copper ml-2"></i>نصائح</h3></div><div class="p-6 space-y-3 text-sm text-dark/80"><div class="p-3 rounded-lg bg-cream"><i class="fas fa-check-circle text-green-600 ml-2"></i>المنصة أبسط — لا تحتاج محاسبة بالمصاريف.</div><div class="p-3 rounded-lg bg-cream"><i class="fas fa-check-circle text-green-600 ml-2"></i>الحصة أفضل إذا كانت مصاريفك مرتفعة.</div><div class="p-3 rounded-lg bg-cream"><i class="fas fa-exclamation-triangle text-orange-500 ml-2"></i>تجاوز 500,000 درهم = انتقال إجباري للضريبة العامة.</div></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content fade-in" id="c-receipts"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-receipt text-copper ml-2"></i>وصول الأداء</h3></div><div class="p-6" id="recArea"></div></div></div>
+            <div class="tab-content fade-in" id="c-info"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-user text-copper ml-2"></i>شخصية</h3></div><div class="p-6" id="cPerInfo"></div></div><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-id-card text-copper ml-2"></i>المقاول الذاتي</h3></div><div class="p-6" id="cAeInfo"></div></div><div class="data-card lg:col-span-2"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-credit-card text-copper ml-2"></i>الاشتراك</h3></div><div class="p-6" id="cSubInfo"></div></div></div></div>
+            <div class="tab-content fade-in" id="c-pwd"><div class="data-card" style="max-width:500px"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-lock text-copper ml-2"></i>تغيير كلمة المرور</h3></div><form onsubmit="return chgPwd(event)" class="p-6"><div class="mb-4"><label class="form-label">الحالية</label><input type="password" id="pO" class="form-input" required></div><div class="mb-4"><label class="form-label">الجديدة</label><input type="password" id="pN" class="form-input" required minlength="6"></div><div class="mb-6"><label class="form-label">التأكيد</label><input type="password" id="pC" class="form-input" required></div><button type="submit" class="btn-copper w-full py-3 rounded-xl text-sm font-bold"><i class="fas fa-save ml-2"></i> تحديث</button></form></div></div>
+            <div class="tab-content fade-in" id="c-contact"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-envelope text-copper ml-2"></i>إرسال رسالة</h3></div><form onsubmit="return sendMsg(event)" class="p-6"><div class="mb-4"><label class="form-label">الموضوع</label><select id="msgSubj" class="form-input"><option value="">اختر</option><option value="تجديد">تجديد الاشتراك</option><option value="مشكل">مشكل في التصريح</option><option value="تعديل">تعديل المعلومات</option><option value="استفسار">استفسار عام</option></select></div><div class="mb-4"><label class="form-label">الرسالة</label><textarea id="msgTxt" class="form-input" rows="5" required placeholder="اكتب رسالتك..."></textarea></div><button type="submit" class="btn-copper w-full py-3 rounded-xl text-sm font-bold"><i class="fas fa-paper-plane ml-2"></i> إرسال</button></form></div><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-headset text-copper ml-2"></i>معلومات الاتصال</h3></div><div class="p-6 space-y-4"><div class="flex items-center gap-4 p-4 rounded-xl bg-cream"><div class="w-11 h-11 rounded-xl bg-copper/10 flex items-center justify-center"><i class="fas fa-phone text-copper"></i></div><div><p class="text-xs text-mid">الهاتف</p><p class="font-bold text-dark text-sm" dir="ltr">+212 5XX-XXXXXX</p></div></div><div class="flex items-center gap-4 p-4 rounded-xl bg-cream"><div class="w-11 h-11 rounded-xl bg-copper/10 flex items-center justify-center"><i class="fas fa-envelope text-copper"></i></div><div><p class="text-xs text-mid">البريد</p><p class="font-bold text-dark text-sm">admin@aepro.ma</p></div></div><div class="flex items-center gap-4 p-4 rounded-xl bg-cream"><div class="w-11 h-11 rounded-xl bg-copper/10 flex items-center justify-center"><i class="fab fa-whatsapp text-green-600"></i></div><div><p class="text-xs text-mid">واتساب</p><p class="font-bold text-dark text-sm" dir="ltr">+212 6XX-XXXXXX</p></div></div></div></div></div></div>
+            <div class="tab-content fade-in" id="c-law"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-gavel text-copper ml-2"></i>القانون</h3></div><div class="p-6 space-y-4 text-sm text-dark/80"><div class="p-4 rounded-xl bg-sand/50 border border-sand"><h4 class="font-bold text-copper mb-2">القانون 114-13</h4><p>المتعلق بالمقاول الذاتي، الظهير 1.15.49 بتاريخ 24 فبراير 2015.</p></div><div class="p-4 rounded-xl bg-sand/50 border border-sand"><h4 class="font-bold text-copper mb-2">المادة 2</h4><p>شخص طبيعي يمارس نشاطاً مهنياً بشرط عدم تجاوز 500,000 درهم سنوياً.</p></div></div></div><div class="space-y-6"><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-percentage text-copper ml-2"></i>الأعباء</h3></div><div class="p-6 space-y-3"><div class="flex justify-between items-center p-3 rounded-lg bg-cream"><span class="text-sm font-semibold">المنصة</span><span class="badge badge-active">1%</span></div><div class="flex justify-between items-center p-3 rounded-lg bg-cream"><span class="text-sm font-semibold">الحصة</span><span class="badge badge-pending">0.5%</span></div></div></div><div class="data-card"><div class="data-card-header"><h3 class="font-bold text-dark"><i class="fas fa-exclamation-triangle text-red-600 ml-2"></i>العقوبات</h3></div><div class="p-6 space-y-3 text-sm"><div class="danger-banner"><i class="fas fa-times-circle text-red-600 text-lg"></i><div><strong>تأخير:</strong> غرامة 15% وحد أدنى 500 درهم.</div></div><div class="warning-banner"><i class="fas fa-exclamation-circle text-orange-600 text-lg"></i><div><strong>تجاوز 500,000:</strong> انتقال إجباري.</div></div></div></div></div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- مودالات -->
+<div class="modal-overlay" id="viewMod"><div class="modal-box"><div class="data-card-header"><h3 class="font-bold text-dark" id="vmT">تفاصيل</h3><button onclick="closeM('viewMod')" class="text-mid hover:text-dark text-xl"><i class="fas fa-times"></i></button></div><div class="p-6" id="vmB"></div></div></div>
+<div class="modal-overlay" id="delMod"><div class="modal-box" style="max-width:450px"><div class="p-8 text-center"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-50 flex items-center justify-center"><i class="fas fa-trash-alt text-red-500 text-2xl"></i></div><h3 class="font-bold text-dark text-lg mb-2">تأكيد الحذف</h3><p class="text-mid text-sm mb-6" id="delMsg"></p><div class="flex gap-3 justify-center"><button onclick="confDel()" class="px-6 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700">حذف</button><button onclick="closeM('delMod')" class="btn-outline">إلغاء</button></div></div></div></div>
+<div class="modal-overlay" id="renMod"><div class="modal-box" style="max-width:480px"><div class="data-card-header"><h3 class="font-bold text-dark">تجديد</h3><button onclick="closeM('renMod')" class="text-mid hover:text-dark text-xl"><i class="fas fa-times"></i></button></div><div class="p-6"><p class="text-sm text-mid mb-4" id="renN"></p><div class="mb-4"><label class="form-label">المدة</label><select id="renD" class="form-input" onchange="updRP()"><option value="3">3 أشهر — 600</option><option value="6" selected>6 أشهر — 1,200</option><option value="12">12 شهر — 2,000</option></select></div><div class="mb-6"><label class="form-label">المبلغ</label><input type="text" id="renP" class="form-input" value="1,200" readonly></div><button onclick="confRen()" class="btn-copper w-full py-3 rounded-xl text-sm font-bold"><i class="fas fa-redo ml-2"></i> تأكيد</button></div></div></div>
+<div class="modal-overlay" id="recMod"><div class="modal-box" style="max-width:550px"><div class="data-card-header"><h3 class="font-bold text-dark">وصل الأداء</h3><button onclick="closeM('recMod')" class="text-mid hover:text-dark text-xl no-print"><i class="fas fa-times"></i></button></div><div class="p-6" id="recC"></div><div class="p-4 border-t border-sand flex justify-end gap-3 no-print"><button onclick="window.print()" class="btn-copper px-5 py-2.5 rounded-xl text-sm font-semibold"><i class="fas fa-print ml-2"></i> طباعة</button><button onclick="closeM('recMod')" class="btn-outline">إغلاق</button></div></div></div>
+
+<script>
+/* === بيانات === */
+var SP={3:600,6:1200,12:2000};
+var QD=[{q:'Q1',m:3,d:30},{q:'Q2',m:6,d:31},{q:'Q3',m:9,d:31},{q:'Q4',m:0,d:31}];
+var ADM={email:'admin@aepro.ma',password:'admin123'};
+var clients=[
+{id:1,ln:'بنعلي',fn:'أحمد',cin:'AB123456',bd:'1985-03-15',bp:'الدار البيضاء',nat:'مغربي',addr:'شارع الحسن الثاني، الدار البيضاء',ph:'0661234567',em:'ahmed@email.com',pw:'ahmed123',aeCard:'AE-2020-CB00123',aeReg:'2020-01-15',aeExp:'2025-01-15',act:'استشارات تكنولوجيا المعلومات',ifN:'12345678',taxC:'مركز الضرائب أنفا',cnss:'CNSS-987654',taxSys:'المنصة',estRev:450000,sub:{s:'2025-01-01',e:'2025-07-01',dur:6,pr:1200},decls:[
+{y:2024,q:'Q1',rev:95000,tax:950,dl:'2024-04-30',pd:'2024-04-25',st:'paid'},
+{y:2024,q:'Q2',rev:110000,tax:1100,dl:'2024-07-31',pd:'2024-07-28',st:'paid'},
+{y:2024,q:'Q3',rev:88000,tax:880,dl:'2024-10-31',pd:'2024-10-30',st:'paid'},
+{y:2024,q:'Q4',rev:102000,tax:1020,dl:'2025-01-31',pd:null,st:'late'},
+{y:2025,q:'Q1',rev:null,tax:0,dl:'2025-04-30',pd:null,st:'waiting'},
+{y:2025,q:'Q2',rev:null,tax:0,dl:'2025-07-31',pd:null,st:'waiting'}]},
+{id:2,ln:'الفاسي',fn:'فاطمة',cin:'CD789012',bd:'1990-07-22',bp:'فاس',nat:'مغربية',addr:'حي الجامعية، فاس',ph:'0677889900',em:'fatima@email.com',pw:'fatima123',aeCard:'AE-2021-FS00456',aeReg:'2021-03-10',aeExp:'2026-03-10',act:'تصميم جرافيكي',ifN:'23456789',taxC:'مركز الضرائب فاس',cnss:'CNSS-112233',taxSys:'الحصة',estRev:350000,sub:{s:'2025-02-15',e:'2025-08-15',dur:6,pr:1200},decls:[
+{y:2024,q:'Q1',rev:72000,tax:360,dl:'2024-04-30',pd:'2024-04-20',st:'paid'},
+{y:2024,q:'Q2',rev:85000,tax:425,dl:'2024-07-31',pd:'2024-07-31',st:'paid'},
+{y:2024,q:'Q3',rev:68000,tax:340,dl:'2024-10-31',pd:null,st:'late'},
+{y:2024,q:'Q4',rev:null,tax:0,dl:'2025-01-31',pd:null,st:'late'},
+{y:2025,q:'Q1',rev:null,tax:0,dl:'2025-04-30',pd:null,st:'waiting'}]},
+{id:3,ln:'أمزيان',fn:'يوسف',cin:'EF345678',bd:'1988-11-05',bp:'مراكش',nat:'مغربي',addr:'المدينة القديمة، مراكش',ph:'0699112233',em:'youssef@email.com',pw:'youssef123',aeCard:'AE-2022-MK00789',aeReg:'2022-06-01',aeExp:'2027-06-01',act:'تدريب لغوي',ifN:'34567890',taxC:'مركز الضرائب مراكش',cnss:'CNSS-445566',taxSys:'المنصة',estRev:400000,sub:{s:'2024-12-01',e:'2025-03-01',dur:3,pr:600},decls:[
+{y:2024,q:'Q1',rev:92000,tax:920,dl:'2024-04-30',pd:'2024-04-28',st:'paid'},
+{y:2024,q:'Q2',rev:88000,tax:880,dl:'2024-07-31',pd:'2024-07-30',st:'paid'},
+{y:2024,q:'Q3',rev:96000,tax:960,dl:'2024-10-31',pd:null,st:'late'},
+{y:2024,q:'Q4',rev:null,tax:0,dl:'2025-01-31',pd:null,st:'late'},
+{y:2025,q:'Q1',rev:null,tax:0,dl:'2025-04-30',pd:null,st:'waiting'}]},
+{id:4,ln:'العلوي',fn:'خديجة',cin:'GH901234',bd:'1992-01-18',bp:'الرباط',nat:'مغربية',addr:'حي أكدال، الرباط',ph:'0612345678',em:'khadija@email.com',pw:'khadija123',aeCard:'AE-2023-RB00111',aeReg:'2023-09-20',aeExp:'2028-09-20',act:'محاسبة واستشارات',ifN:'45678901',taxC:'مركز الضرائب الرباط',cnss:'CNSS-778899',taxSys:'المنصة',estRev:480000,sub:{s:'2025-03-01',e:'2026-03-01',dur:12,pr:2000},decls:[
+{y:2024,q:'Q3',rev:125000,tax:1250,dl:'2024-10-31',pd:'2024-10-29',st:'paid'},
+{y:2024,q:'Q4',rev:118000,tax:1180,dl:'2025-01-31',pd:'2025-01-30',st:'paid'},
+{y:2025,q:'Q1',rev:null,tax:0,dl:'2025-04-30',pd:null,st:'waiting'},
+{y:2025,q:'Q2',rev:null,tax:0,dl:'2025-07-31',pd:null,st:'waiting'}]}
+];
+var aNotifs=[],curC=null,delId=null,renId=null,calY=2025,cdI=null;
+
+/* === مساعدات === */
+function fD(d){if(!d)return'—';return new Date(d).toLocaleDateString('ar-MA',{year:'numeric',month:'long',day:'numeric'})}
+function fS(d){if(!d)return'—';return new Date(d).toLocaleDateString('ar-MA',{year:'numeric',month:'2-digit',day:'2-digit'})}
+function dDiff(a,b){return Math.ceil((new Date(b)-new Date(a))/864e5)}
+function fN(n){return new Intl.NumberFormat('ar-MA').format(n)}
+function sSt(e){var d=dDiff(new Date(),new Date(e));return d<0?'expired':d<=30?'expiring':'active'}
+function sLb(s){return{active:'نشط',expiring:'قارب الانتهاء',expired:'منتهي'}[s]||s}
+function sBd(s){return{active:'badge-active',expiring:'badge-pending',expired:'badge-expired'}[s]||'badge-waiting'}
+function dLb(s){return{paid:'مؤدى',late:'متأخر',waiting:'في الانتظار'}[s]||s}
+function dBd(s){return{paid:'badge-paid',late:'badge-late',waiting:'badge-waiting'}[s]||'badge-waiting'}
+function tR(s){return s==='المنصة'?0.01:0.005}
+function cT(r,s){return Math.round(r*tR(s))}
+function gC(i){return clients.find(function(c){return c.id===i})}
+function cN(c){return c.ln+' '+c.fn}
+function iI(l,v){return'<div class="info-grid-item"><span class="text-mid text-xs">'+l+'</span><span class="text-dark text-xs font-semibold text-left">'+v+'</span></div>'}
+function gDL(y,qi){return qi===3?new Date(y+1,0,31):new Date(y,QD[qi].m,QD[qi].d)}
+
+/* === توست === */
+function toast(m,t){t=t||'info';var ic={success:'fa-check-circle',warning:'fa-exclamation-triangle',error:'fa-times-circle',info:'fa-info-circle'};var e=document.createElement('div');e.className='toast toast-'+t;e.innerHTML='<i class="fas '+(ic[t]||ic.info)+'"></i> '+m;document.getElementById('toastContainer').appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},4500)}
+
+/* === مودال === */
+function openM(i){document.getElementById(i).classList.add('show')}
+function closeM(i){document.getElementById(i).classList.remove('show')}
+document.addEventListener('click',function(e){if(e.target.classList.contains('modal-overlay')&&e.target.classList.contains('show'))e.target.classList.remove('show')});
+
+/* === دخول/خروج === */
+function handleLogin(e){e.preventDefault();var em=document.getElementById('loginEmail').value.trim(),pw=document.getElementById('loginPassword').value;if(em===ADM.email&&pw===ADM.password){document.getElementById('loginPage').classList.add('hidden');document.getElementById('adminDashboard').classList.remove('hidden');initA();toast('مرحباً بك في لوحة الإدارة','success');return false}var cl=clients.find(function(c){return c.em===em&&c.pw===pw});if(cl){if(sSt(cl.sub.e)==='expired'){toast('اشتراكك منتهي. تواصل مع الإدارة.','error');return false}document.getElementById('loginPage').classList.add('hidden');document.getElementById('clientDashboard').classList.remove('hidden');curC=cl.id;initC();toast('مرحباً '+cN(cl),'success');return false}toast('بيانات غير صحيحة','error');return false}
+function togglePwd(){var i=document.getElementById('loginPassword'),ic=document.getElementById('eyeIc');if(i.type==='password'){i.type='text';ic.className='fas fa-eye-slash'}else{i.type='password';ic.className='fas fa-eye'}}
+function handleLogout(){document.getElementById('adminDashboard').classList.add('hidden');document.getElementById('clientDashboard').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');document.getElementById('loginEmail').value='';document.getElementById('loginPassword').value='';curC=null;if(cdI){clearInterval(cdI);cdI=null}document.getElementById('adminSidebar').classList.remove('open');document.getElementById('clientSidebar').classList.remove('open')}
+
+/* === إشعارات === */
+function toggleDD(i){var d=document.getElementById(i),s=d.classList.contains('show');document.querySelectorAll('.notif-dropdown').forEach(function(x){x.classList.remove('show')});if(!s)d.classList.add('show')}
+document.addEventListener('click',function(e){if(!e.target.closest('.relative'))document.querySelectorAll('.notif-dropdown').forEach(function(x){x.classList.remove('show')})});
+function genAN(){aNotifs=[];clients.forEach(function(c){var st=sSt(c.sub.e);if(st==='expired')aNotifs.push({id:Math.random(),t:'اشتراك '+cN(c)+' منتهي',tp:'danger',r:false});else if(st==='expiring')aNotifs.push({id:Math.random(),t:'اشتراك '+cN(c)+' ينتهي قريباً',tp:'warning',r:false});c.decls.forEach(function(d){if(d.st==='late')aNotifs.push({id:Math.random(),t:'تصريح '+d.y+' '+d.q+' لـ '+cN(c)+' متأخر',tp:'danger',r:false})})})}
+function rAN(){var l=document.getElementById('aNList'),dt=document.getElementById('aNDot'),ur=aNotifs.filter(function(n){return!n.r});dt.style.display=ur.length>0?'block':'none';if(!aNotifs.length){l.innerHTML='<div class="empty-state" style="padding:30px"><i class="fas fa-bell-slash"></i><p class="text-sm">لا إشعارات</p></div>';return}var h='';aNotifs.slice(0,15).forEach(function(n){var ic={danger:'fa-exclamation-circle text-red-500',warning:'fa-exclamation-triangle text-orange-500'};h+='<div class="notif-item '+(n.r?'':'unread')+'" onclick="aNotifs.find(function(x){return x.id==='+n.id+'}).r=true;rAN()"><div class="flex items-start gap-3"><i class="fas '+(ic[n.tp]||'fa-info-circle text-copper')+' mt-1"></i><p class="text-sm text-dark">'+n.t+'</p></div></div>'});l.innerHTML=h}
+function clearAN(){aNotifs.forEach(function(n){n.r=true});rAN();toast('تم المسح','info')}
+function rCN(){var c=gC(curC);if(!c)return;var l=document.getElementById('cNList'),dt=document.getElementById('cNDot'),ns=[];if(sSt(c.sub.e)==='expiring')ns.push({t:'اشتراكك ينتهي خلال '+dDiff(new Date(),new Date(c.sub.e))+' يوم',tp:'warning'});c.decls.forEach(function(d){if(d.st==='late')ns.push({t:'تصريح '+d.y+' '+d.q+' متأخر!',tp:'danger'});if(d.st==='waiting'){var dl=dDiff(new Date(),new Date(d.dl));if(dl<=15&&dl>0)ns.push({t:'تصريح '+d.y+' '+d.q+' يستحق خلال '+dl+' يوم',tp:'warning'})}});dt.style.display=ns.length>0?'block':'none';if(!ns.length){l.innerHTML='<div class="empty-state" style="padding:30px"><i class="fas fa-bell-slash"></i><p class="text-sm">لا إشعارات</p></div>';return}var h='';ns.forEach(function(n){var ic={danger:'fa-exclamation-circle text-red-500',warning:'fa-exclamation-triangle text-orange-500'};h+='<div class="notif-item unread"><div class="flex items-start gap-3"><i class="fas '+(ic[n.tp]||'fa-info-circle text-copper')+' mt-1"></i><p class="text-sm text-dark">'+n.t+'</p></div></div>'});l.innerHTML=h}
+
+/* === المدير === */
+function switchATab(t,el){document.querySelectorAll('#adminDashboard .tab-content').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('#adminSidebar .sidebar-link').forEach(function(x){x.classList.remove('active')});var te=document.getElementById('a-'+t);if(te)te.classList.add('active');if(el)el.classList.add('active');document.getElementById('adminSidebar').classList.remove('open');var ti={overview:['نظرة عامة','ملخص'],clients:['الزبائن','القائمة'],addClient:['إضافة زبون','تسجيل جديد'],subscriptions:['الاشتراكات','المتابعة'],declarations:['التصريحات','الكل'],law:['القانون','114-13']};if(ti[t]){document.getElementById('aTitle').textContent=ti[t][0];document.getElementById('aSub').textContent=ti[t][1]}if(t==='overview')rAOV();if(t==='clients')renderClients();if(t==='subscriptions')renderSubs('all');if(t==='declarations')rADecls()}
+function initA(){genAN();rAN();rAOV()}
+
+function rAOV(){var tc=clients.length,ac=clients.filter(function(c){return sSt(c.sub.e)==='active'}).length,ec=clients.filter(function(c){return sSt(c.sub.e)==='expiring'}).length,ex=clients.filter(function(c){return sSt(c.sub.e)==='expired'}).length,ld=clients.reduce(function(s,c){return s+c.decls.filter(function(d){return d.st==='late'}).length},0);var cs=[{l:'الزبائن',v:tc,i:'fa-users',c:'#B87333'},{l:'نشطة',v:ac,i:'fa-check-circle',c:'#2E7D32'},{l:'قاربة الانتهاء',v:ec,i:'fa-exclamation-triangle',c:'#E65100'},{l:'متأخرة',v:ld,i:'fa-clock',c:'#C62828'}];var h='';cs.forEach(function(cd){h+='<div class="stat-card"><div style="position:absolute;top:0;right:0;width:4px;height:100%;background:'+cd.c+';border-radius:0 16px 16px 0"></div><div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background:'+cd.c+'15"><i class="fas '+cd.i+'" style="color:'+cd.c+'"></i></div><div class="text-3xl font-extrabold text-dark mb-1">'+cd.v+'</div><div class="text-xs text-mid font-medium">'+cd.l+'</div></div>'});document.getElementById('aStats').innerHTML=h;var sr=clients.slice().sort(function(a,b){return new Date(b.sub.s)-new Date(a.sub.s)});var th='';sr.slice(0,5).forEach(function(c){var st=sSt(c.sub.e);th+='<tr><td class="font-semibold text-dark">'+cN(c)+'</td><td>'+c.sub.dur+' أشهر</td><td>'+fS(c.sub.s)+'</td><td>'+fS(c.sub.e)+'</td><td><span class="badge '+sBd(st)+'">'+sLb(st)+'</span></td></tr>'});document.getElementById('aRecentSubs').innerHTML=th||'<tr><td colspan="5" class="text-center text-mid py-8">لا بيانات</td></tr>';var ah='';if(ex>0)ah+='<div class="danger-banner mb-3"><i class="fas fa-exclamation-circle text-red-600 text-xl"></i><div><strong>'+ex+' منتهي</strong> — تواصل مع الزبائن.</div></div>';if(ec>0)ah+='<div class="warning-banner mb-3"><i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i><div><strong>'+ec+' قارب الانتهاء</strong></div></div>';if(ld>0)ah+='<div class="danger-banner"><i class="fas fa-file-excel text-red-600 text-xl"></i><div><strong>'+ld+' تصريح متأخر</strong></div></div>';document.getElementById('aAlerts').innerHTML=ah}
+
+function renderClients(){var q=document.getElementById('cSearch').value.toLowerCase(),data=clients;if(q)data=data.filter(function(c){return cN(c).toLowerCase().includes(q)||c.cin.toLowerCase().includes(q)||c.ph.includes(q)});var h='';data.forEach(function(c){var st=sSt(c.sub.e);h+='<tr><td class="font-semibold text-dark">'+cN(c)+'</td><td><code class="bg-sand/60 px-2 py-0.5 rounded text-xs">'+c.cin+'</code></td><td dir="ltr" class="text-left">'+c.ph+'</td><td class="text-mid">'+c.act+'</td><td><span class="badge '+sBd(st)+'">'+sLb(st)+'</span></td><td><div class="flex gap-2"><button onclick="viewC('+c.id+')" class="btn-sm bg-copper/10 text-copper hover:bg-copper hover:text-cream"><i class="fas fa-eye"></i></button><button onclick="delP('+c.id+')" class="btn-sm bg-red-50 text-red-500 hover:bg-red-500 hover:text-cream"><i class="fas fa-trash"></i></button></div></td></tr>'});document.getElementById('cTbl').innerHTML=h||'<tr><td colspan="6" class="text-center text-mid py-8">لا نتائج</td></tr>'}
+function viewC(id){var c=gC(id);if(!c)return;document.getElementById('vmT').textContent=cN(c);var h='<div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div><h4 class="font-bold text-copper text-sm mb-3">شخصية</h4>'+iI('اللقب',c.ln)+iI('الاسم',c.fn)+iI('CIN',c.cin)+iI('الميلاد',fD(c.bd))+iI('العنوان',c.addr)+iI('الهاتف',c.ph)+iI('البريد',c.em)+'</div><div><h4 class="font-bold text-copper text-sm mb-3">المقاول الذاتي</h4>'+iI('البطاقة',c.aeCard)+iI('النشاط',c.act)+iI('IF',c.ifN)+iI('الضرائب',c.taxC)+iI('النظام',c.taxSys+' ('+tR(c.taxSys)*100+'%)')+iI('CNSS',c.cnss)+'</div></div>';var st=sSt(c.sub.e);h+='<div class="mt-6 p-4 rounded-xl bg-sand/50 border border-sand"><h4 class="font-bold text-copper text-sm mb-2">الاشتراك</h4>'+iI('المدة',c.sub.dur+' أشهر')+iI('المبلغ',fN(c.sub.pr)+' درهم')+iI('النهاية',fD(c.sub.e))+iI('الحالة','<span class="badge '+sBd(st)+'">'+sLb(st)+'</span>')+'</div>';document.getElementById('vmB').innerHTML=h;openM('viewMod')}
+function delP(id){var c=gC(id);if(!c)return;delId=id;document.getElementById('delMsg').textContent='حذف "'+cN(c)+'"؟';openM('delMod')}
+function confDel(){if(delId){clients=clients.filter(function(c){return c.id!==delId});delId=null;closeM('delMod');renderClients();genAN();rAN();toast('تم الحذف','success')}}
+
+function updSP(s){document.getElementById('spInp').value=fN(SP[s.value])}
+function addClient(e){e.preventDefault();var fd=new FormData(e.target),em=fd.get('em'),cin=fd.get('cin');if(clients.find(function(c){return c.em===em})){toast('البريد مسجل','error');return false}if(clients.find(function(c){return c.cin===cin})){toast('CIN مسجل','error');return false}var dur=parseInt(fd.get('dur')),sd=new Date(),ed=new Date(sd);ed.setMonth(ed.getMonth()+dur);var nc={id:Date.now(),ln:fd.get('ln'),fn:fd.get('fn'),cin:cin,bd:fd.get('bd'),bp:fd.get('bp'),nat:fd.get('nat')||'مغربي',addr:fd.get('addr'),ph:fd.get('ph'),em:em,pw:fd.get('pwd'),aeCard:fd.get('aeCard'),aeReg:fd.get('aeReg'),aeExp:fd.get('aeExp'),act:fd.get('act'),ifN:fd.get('ifN'),taxC:fd.get('taxC'),cnss:fd.get('cnss'),taxSys:fd.get('taxSys'),estRev:parseInt(fd.get('estRev'))||500000,sub:{s:sd.toISOString().split('T')[0],e:ed.toISOString().split('T')[0],dur:dur,pr:SP[dur]},decls:gID(fd.get('taxSys'))};clients.push(nc);e.target.reset();updSP(document.querySelector('[name=dur]'));toast('تم إضافة '+cN(nc),'success');return false}
+function gID(sys){var ds=[],y=new Date().getFullYear();for(var i=0;i<4;i++){var dl=gDL(y,i);ds.push({y:y,q:QD[i].q,rev:null,tax:0,dl:dl.toISOString().split('T')[0],pd:null,st:'waiting'})}return ds}
+
+function renderSubs(f){['A','Ac','Ex','Xd'].forEach(function(n){var b=document.getElementById('fs'+n);if(b)b.className='btn-sm '+({A:'all',Ac:'active',Ex:'expiring',Xd:'expired'}[n]===f?'bg-dark text-cream':'bg-sand text-mid hover:bg-copper hover:text-cream')});var data=clients;if(f&&f!=='all')data=data.filter(function(c){return sSt(c.sub.e)===f});data.sort(function(a,b){return new Date(a.sub.e)-new Date(b.sub.e)});var h='';data.forEach(function(c){var st=sSt(c.sub.e),d=dDiff(new Date(),new Date(c.sub.e));h+='<tr><td class="font-semibold text-dark">'+cN(c)+'</td><td>'+c.sub.dur+' أشهر</td><td>'+fN(c.sub.pr)+' درهم</td><td>'+fS(c.sub.s)+'</td><td>'+fS(c.sub.e)+'</td><td class="font-bold '+(d<0?'text-red-600':d<=30?'text-orange-600':'text-green-700')+'">'+(d<0?'منتهي':d+' يوم')+'</td><td><span class="badge '+sBd(st)+'">'+sLb(st)+'</span></td><td>'+(st!=='active'?'<button onclick="renP('+c.id+')" class="btn-sm bg-copper/10 text-copper hover:bg-copper hover:text-cream"><i class="fas fa-redo ml-1"></i> تجديد</button>':'—')+'</td></tr>'});document.getElementById('sTbl').innerHTML=h||'<tr><td colspan="8" class="text-center text-mid py-8">لا اشتراكات</td></tr>'}
+function renP(id){var c=gC(id);if(!c)return;renId=id;document.getElementById('renN').textContent=cN(c)+' — ينتهي: '+fD(c.sub.e);document.getElementById('renD').value='6';updRP();openM('renMod')}
+function updRP(){document.getElementById('renP').value=fN(SP[document.getElementById('renD').value])}
+function confRen(){if(!renId)return;var c=gC(renId);if(!c)return;var dur=parseInt(document.getElementById('renD').value),sd=new Date();if(sSt(c.sub.e)!=='expired')sd.setTime(new Date(c.sub.e).getTime());var ed=new Date(sd);ed.setMonth(ed.getMonth()+dur);c.sub={s:sd.toISOString().split('T')[0],e:ed.toISOString().split('T')[0],dur:dur,pr:SP[dur]};renId=null;closeM('renMod');renderSubs('all');genAN();rAN();toast('تم تجديد '+cN(c),'success')}
+
+function rADecls(){var all=[];clients.forEach(function(c){c.decls.forEach(function(d){all.push({c:c,d:d})})});all.sort(function(a,b){return new Date(b.d.dl)-new Date(a.d.dl)});var h='';all.forEach(function(it){h+='<tr><td class="font-semibold text-dark">'+cN(it.c)+'</td><td>'+it.d.q+'</td><td>'+fS(it.d.dl)+'</td><td>'+(it.d.rev?fN(it.d.rev)+' درهم':'—')+'</td><td>'+(it.d.tax>0?fN(it.d.tax)+' درهم':'—')+'</td><td><span class="badge '+dBd(it.d.st)+'">'+dLb(it.d.st)+'</span></td><td>'+(it.d.st!=='paid'?'<button onclick="mPA('+it.c.id+',\''+it.d.y+'\',\''+it.d.q+'\')" class="btn-sm bg-green-50 text-green-700 hover:bg-green-600 hover:text-cream"><i class="fas fa-check ml-1"></i> تسجيل</button>':'تم')+'</td></tr>'});document.getElementById('dTbl').innerHTML=h||'<tr><td colspan="7" class="text-center text-mid py-8">لا تصريحات</td></tr>'}
+function mPA(cid,yr,q){var c=gC(cid);if(!c)return;var d=c.decls.find(function(x){return x.y==yr&&x.q===q});if(!d)return;if(!d.rev){var rv=prompt('رقم الأعمال لـ '+q+' '+yr+':');if(!rv||isNaN(rv)||parseInt(rv)<0){toast('قيمة غير صحيحة','error');return}d.rev=parseInt(rv);d.tax=cT(d.rev,c.taxSys)}d.pd=new Date().toISOString().split('T')[0];d.st='paid';rADecls();genAN();rAN();toast('تم تسجيل الأداء','success')}
+
+/* === الزبون === */
+function switchCTab(t,el){document.querySelectorAll('#clientDashboard .tab-content').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('#clientSidebar .sidebar-link').forEach(function(x){x.classList.remove('active')});var te=document.getElementById('c-'+t);if(te)te.classList.add('active');if(el)el.classList.add('active');document.getElementById('clientSidebar').classList.remove('open');var ti={overview:['نظرة عامة','ملخص حسابك'],decls:['التصريحات','تسجيل وإدارة'],cal:['التقويم','المواعيد'],sim:['محاكاة الضريبة','احسب ضريبتك'],receipts:['وصول الأداء','طباعة الوصول'],info:['معلوماتي','بياناتك'],pwd:['كلمة المرور','تغيير كلمة المرور'],contact:['الاتصال بالإدارة','أرسل رسالة'],law:['القانون','114-13']};if(ti[t]){document.getElementById('cTitle').textContent=ti[t][0];document.getElementById('cSub').textContent=ti[t][1]}if(t==='overview')rCOV();if(t==='decls')rCD();if(t==='cal')rCCal();if(t==='sim')runSim();if(t==='receipts')rRec();if(t==='info')rCInfo()}
+function initC(){var c=gC(curC);if(!c)return;document.getElementById('csN').textContent=cN(c);document.getElementById('csE').textContent=c.em;rCN();rCOV()}
+
+function rCOV(){var c=gC(curC);if(!c)return;var st=sSt(c.sub.e),dl=dDiff(new Date(),new Date(c.sub.e)),pd=c.decls.filter(function(d){return d.st==='paid'}).length,ld=c.decls.filter(function(d){return d.st==='late'}).length,wd=c.decls.filter(function(d){return d.st==='waiting'}).length,tp=c.decls.reduce(function(s,d){return s+(d.st==='paid'?d.tax:0)},0);var ah='';if(st==='expired')ah='<div class="danger-banner"><i class="fas fa-times-circle text-red-600 text-xl"></i><div><strong>اشتراكك منتهي</strong> — تواصل مع الإدارة.</div></div>';else if(st==='expiring')ah='<div class="warning-banner"><i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i><div><strong>ينتهي خلال '+dl+' يوم</strong></div></div>';document.getElementById('cAlert').innerHTML=ah;document.getElementById('cDates').textContent=fD(c.sub.s)+' — '+fD(c.sub.e);startCD(c.sub.e);var cs=[{l:'مؤداة',v:pd,i:'fa-check-circle',c:'#2E7D32'},{l:'متأخرة',v:ld,i:'fa-exclamation-circle',c:'#C62828'},{l:'في الانتظار',v:wd,i:'fa-hourglass-half',c:'#E65100'},{l:'إجمالي الضرائب',v:fN(tp)+' د',i:'fa-coins',c:'#B87333'}];var ch='';cs.forEach(function(cd){ch+='<div class="stat-card"><div style="position:absolute;top:0;right:0;width:4px;height:100%;background:'+cd.c+';border-radius:0 16px 16px 0"></div><div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style="background:'+cd.c+'15"><i class="fas '+cd.i+'" style="color:'+cd.c+'"></i></div><div class="text-2xl font-extrabold text-dark mb-1">'+cd.v+'</div><div class="text-xs text-mid font-medium">'+cd.l+'</div></div>'});document.getElementById('cStats').innerHTML=ch;drawCh(c);var tr=c.decls.reduce(function(s,d){return s+(d.rev||0)},0),pct=Math.min(tr/500000*100,100);document.getElementById('cRevU').textContent=fN(tr)+' درهم';var bar=document.getElementById('cRevB');bar.style.width=pct+'%';bar.className='progress-bar-fill '+(pct>80?'bg-gradient-to-l from-red-500 to-red-400':'bg-gradient-to-l from-copper to-mid');var last=c.decls.slice().sort(function(a,b){return new Date(b.dl)-new Date(a.dl)}).slice(0,4);var th='';last.forEach(function(d){th+='<tr><td>'+d.q+' — '+d.y+'</td><td>'+d.q+'</td><td>'+fS(d.dl)+'</td><td>'+(d.tax>0?fN(d.tax)+' درهم':'—')+'</td><td><span class="badge '+dBd(d.st)+'">'+dLb(d.st)+'</span></td></tr>'});document.getElementById('cLastD').innerHTML=th||'<tr><td colspan="5" class="text-center text-mid py-8">لا تصريحات</td></tr>'}
+
+function startCD(e){if(cdI)clearInterval(cdI);function u(){var n=new Date(),d=Math.max(0,new Date(e)-n);document.getElementById('cdD').textContent=String(Math.floor(d/864e5)).padStart(2,'0');document.getElementById('cdH').textContent=String(Math.floor(d%864e5/36e5)).padStart(2,'0');document.getElementById('cdM').textContent=String(Math.floor(d%36e5/6e4)).padStart(2,'0');document.getElementById('cdS').textContent=String(Math.floor(d%6e4/1e3)).padStart(2,'0')}u();cdI=setInterval(u,1000)}
+
+function drawCh(c){var cv=document.getElementById('chart');if(!cv)return;var ctx=cv.getContext('2d'),w=cv.parentElement.clientWidth-48;cv.width=w;cv.height=220;ctx.clearRect(0,0,w,220);var seen={},ud=[];c.decls.forEach(function(d){if(d.rev){var k=d.y+'-'+d.q;if(!seen[k]){seen[k]=1;ud.push({l:d.q+' '+d.y,r:d.rev,t:d.tax})}}});if(!ud.length){ctx.fillStyle='#6B5A4D';ctx.font='14px Cairo';ctx.textAlign='center';ctx.fillText('لا بيانات بعد',w/2,110);return}var mx=Math.max.apply(null,ud.map(function(d){return d.r}))*1.2||1,bW=Math.min(50,(w-80)/ud.length-10),sx=50,cH=170,bY=200;ctx.strokeStyle='#E7D4C2';ctx.lineWidth=1;for(var i=0;i<=4;i++){var yy=bY-(cH/4)*i;ctx.beginPath();ctx.moveTo(sx,yy);ctx.lineTo(w,yy);ctx.stroke();ctx.fillStyle='#6B5A4D';ctx.font='10px Cairo';ctx.textAlign='right';ctx.fillText(fN(Math.round(mx/4*i)),sx-5,yy+4)}ud.forEach(function(d,i){var x=sx+10+i*(bW+10),hR=Math.max(2,d.r/mx*cH),hT=Math.max(2,d.t/mx*cH);ctx.fillStyle='rgba(184,115,51,0.3)';ctx.beginPath();ctx.roundRect(x,bY-hR,bW/2-2,hR,4);ctx.fill();ctx.fillStyle='#B87333';ctx.beginPath();ctx.roundRect(x+bW/2+2,bY-hT,bW/2-2,hT,4);ctx.fill();ctx.fillStyle='#6B5A4D';ctx.font='10px Cairo';ctx.textAlign='center';ctx.fillText(d.l,x+bW/2,bY+14)});ctx.fillStyle='rgba(184,115,51,0.3)';ctx.fillRect(w-160,5,12,12);ctx.fillStyle='#6B5A4D';ctx.font='11px Cairo';ctx.textAlign='right';ctx.fillText('رقم الأعمال',w-175,16);ctx.fillStyle='#B87333';ctx.fillRect(w-80,5,12,12);ctx.fillStyle='#6B5A4D';ctx.fillText('الضريبة',w-95,16)}
+
+/* === التصريحات === */
+function rCD(){var c=gC(curC);if(!c)return;var wd=c.decls.filter(function(d){return d.st==='waiting'});var fh='';if(wd.length){fh+='<p class="text-sm text-mid mb-4">نظام '+c.taxSys+' ('+tR(c.taxSys)*100+'%):</p>';wd.forEach(function(d){fh+='<div class="revenue-input-row"><div class="w-24 text-sm font-semibold text-dark">'+d.q+' — '+d.y+'</div><div class="flex-1"><input type="number" class="form-input" id="rv_'+d.y+'_'+d.q+'" placeholder="رقم الأعمال" min="0"></div><div class="w-32 text-sm font-bold text-copper" id="tx_'+d.y+'_'+d.q+'">0 درهم</div><button onclick="subD('+d.y+',\''+d.q+'\')" class="btn-sm bg-copper text-cream hover:opacity-90"><i class="fas fa-paper-plane ml-1"></i> إيداع</button></div>'});setTimeout(function(){wd.forEach(function(d){var inp=document.getElementById('rv_'+d.y+'_'+d.q);if(inp)inp.addEventListener('input',function(){document.getElementById('tx_'+d.y+'_'+d.q).textContent=fN(cT(parseFloat(this.value)||0,c.taxSys))+' درهم'})})},50)}else{fh='<div class="empty-state" style="padding:30px"><i class="fas fa-check-double"></i><p class="text-sm">جميع التصريحات مسجلة</p></div>'}document.getElementById('cDForm').innerHTML=fh;var sr=c.decls.slice().sort(function(a,b){return new Date(b.dl)-new Date(a.dl)});var th='';sr.forEach(function(d){th+='<tr><td>'+d.y+'</td><td>'+d.q+'</td><td>'+(d.rev?fN(d.rev)+' درهم':'—')+'</td><td>'+(d.tax>0?fN(d.tax)+' درهم':'—')+'</td><td>'+fS(d.dl)+'</td><td>'+(d.pd?fS(d.pd):'—')+'</td><td><span class="badge '+dBd(d.st)+'">'+dLb(d.st)+'</span></td><td>'+(d.st==='paid'?'<button onclick="showRec('+d.y+',\''+d.q+'\')" class="btn-sm bg-copper/10 text-copper hover:bg-copper hover:text-cream"><i class="fas fa-receipt ml-1"></i> وصل</button>':'—')+'</td></tr>'});document.getElementById('cDTbl').innerHTML=th||'<tr><td colspan="8" class="text-center text-mid py-8">لا تصريحات</td></tr>'}
+function subD(yr,q){var c=gC(curC);if(!c)return;var inp=document.getElementById('rv_'+yr+'_'+q),rev=parseFloat(inp.value);if(!rev||rev<0){toast('أدخل رقم أعمال صحيح','error');return}if(rev>125000)toast('تنبيه: يتجاوز 125,000 للربع!','warning');var d=c.decls.find(function(x){return x.y==yr&&x.q===q});if(!d)return;d.rev=rev;d.tax=cT(rev,c.taxSys);d.pd=new Date().toISOString().split('T')[0];d.st='paid';toast('تم إيداع '+q+' '+yr+' — '+fN(d.tax)+' درهم','success');rCD();rCN()}
+
+/* === الوصل === */
+function showRec(yr,q){var c=gC(curC);if(!c)return;var d=c.decls.find(function(x){return x.y==yr&&x.q===q});if(!d||d.st!=='paid')return;var h='<div class="receipt-box text-center"><div class="mb-4"><div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-copper to-mid flex items-center justify-center"><i class="fas fa-file-invoice-dollar text-xl text-cream"></i></div><h3 class="font-bold text-lg text-dark">AutoEntrepreneur Pro</h3><p class="text-xs text-mid">وصل أداء ضريبي</p></div><div class="text-right space-y-2 text-sm mb-6">'+iI('رقم الوصل','AE-'+yr+q+'-'+String(c.id).slice(-4))+iI('الزبون',cN(c))+iI('بطاقة AE',c.aeCard)+iI('IF',c.ifN)+iI('التصريح',d.q+' — '+d.y)+iI('رقم الأعمال',fN(d.rev)+' درهم')+iI('النظام',c.taxSys+' ('+tR(c.taxSys)*100+'%)')+iI('الضريبة','<strong class="text-copper text-base">'+fN(d.tax)+' درهم</strong>')+iI('تاريخ الأداء',fD(d.pd))+iI('الحالة','<span class="badge badge-paid">مؤدى</span>')+'</div><div class="border-t-2 border-dashed border-sand pt-4 text-xs text-mid">هذا وصل إثبات ولا يغني عن الوصل الرسمي.</div></div>';document.getElementById('recC').innerHTML=h;openM('recMod')}
+function rRec(){var c=gC(curC);if(!c)return;var pd=c.decls.filter(function(d){return d.st==='paid'});if(!pd.length){document.getElementById('recArea').innerHTML='<div class="empty-state"><i class="fas fa-receipt"></i><p class="text-sm">لا وصول بعد.</p></div>';return}var h='<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">';pd.forEach(function(d){h+='<div class="p-5 rounded-xl border border-sand hover:border-copper transition cursor-pointer" onclick="showRec('+d.y+',\''+d.q+'\')"><div class="flex items-center justify-between mb-3"><span class="badge badge-paid">'+dLb(d.st)+'</span><i class="fas fa-receipt text-copper"></i></div><p class="font-bold text-dark text-sm">'+d.q+' — '+d.y+'</p><p class="text-xs text-mid mt-1">رقم الأعمال: '+fN(d.rev)+'</p><p class="text-copper font-bold text-sm mt-2">'+fN(d.tax)+' درهم</p><p class="text-xs text-mid mt-1">'+fS(d.pd)+'</p></div>'});h+='</div>';document.getElementById('recArea').innerHTML=h}
+
+/* === التقويم === */
+function rCCal(){var c=gC(curC);if(!c)return;document.getElementById('calT').textContent='التقويم — '+calY;document.getElementById('calY').textContent=calY;var dn=['أحد','إثن','ثلا','أربع','خمي','جمع','سبت'],mn=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نوفمبر','دجنبر'],dls={},td=new Date();c.decls.forEach(function(d){var dl=new Date(d.dl),k=dl.getFullYear()+'-'+String(dl.getMonth()+1).padStart(2,'0')+'-'+String(dl.getDate()).padStart(2,'0');dls[k]=d});var h='';for(var m=0;m<12;m++){h+='<div class="mb-6"><h4 class="font-bold text-dark text-sm mb-3">'+mn[m]+'</h4><div class="calendar-grid">';dn.forEach(function(d){h+='<div class="calendar-day-header">'+d+'</div>'});var fd=new Date(calY,m,1).getDay(),dim=new Date(calY,m+1,0).getDate();for(var i=0;i<fd;i++)h+='<div class="calendar-day empty"></div>';for(var d=1;d<=dim;d++){var k=calY+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),isT=td.getFullYear()===calY&&td.getMonth()===m&&td.getDate()===d,isDL=dls[k],cls='calendar-day'+(isT?' today':'')+(isDL?' has-deadline':'');h+='<div class="'+cls+'" '+(isDL?'title="'+isDL.q+' '+isDL.y+' — '+dLb(isDL.st)+'"':'')+'>'+d;if(isDL){var dc=isDL.st==='paid'?'#2E7D32':isDL.st==='late'?'#C62828':'#E65100';h+='<div style="width:6px;height:6px;border-radius:50%;background:'+dc+';margin-top:2px"></div>'}h+='</div>'}h+='</div></div>'}document.getElementById('calG').innerHTML=h;var up=c.decls.filter(function(d){return d.st!=='paid'}).sort(function(a,b){return new Date(a.dl)-new Date(b.dl)}),uh='';if(!up.length)uh='<div class="empty-state" style="padding:30px"><i class="fas fa-calendar-check"></i><p class="text-sm">لا مواعيد</p></div>';else up.forEach(function(d){var dl=dDiff(new Date(),new Date(d.dl)),lt=dl<0;uh+='<div class="flex items-center justify-between p-4 rounded-xl mb-3 '+(lt?'bg-red-50 border border-red-200':'bg-sand/50 border border-sand')+'"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center '+(lt?'bg-red-100':'bg-copper/10')+'"><i class="fas '+(lt?'fa-exclamation-circle text-red-500':'fa-clock text-copper')+'"></i></div><div><p class="text-sm font-bold text-dark">'+d.q+' — '+d.y+'</p><p class="text-xs text-mid">'+fD(d.dl)+'</p></div></div><div class="text-left"><span class="badge '+dBd(d.st)+'">'+dLb(d.st)+'</span><p class="text-xs font-bold mt-1 '+(lt?'text-red-600':'text-copper')+'">'+(lt?'متأخر '+Math.abs(dl)+' يوم':dl+' يوم متبقي')+'</p></div></div>'});document.getElementById('upDL').innerHTML=uh}
+function chgCal(d){calY+=d;rCCal()}
+
+/* === محاكاة الضريبة — مصلحة هنا === */
+function runSim(){
+    var sys=document.getElementById('simSys').value;
+    var rev=parseFloat(document.getElementById('simRev').value)||0;
+    var exp=parseFloat(document.getElementById('simExp').value)||0;
+    var resEl=document.getElementById('simRes');
+    var cmpEl=document.getElementById('simCmp');
+
+    if(!rev){
+        resEl.innerHTML='<p class="text-center text-mid text-sm">أدخل رقم الأعمال</p>';
+        cmpEl.innerHTML='<p class="text-center text-mid text-sm">أدخل رقم الأعمال</p>';
+        return;
+    }
+
+    var rate=tR(sys);
+    var tax=Math.round(rev*rate);
+    var net=rev-tax;
+    var over=rev>500000;
+
+    /* بناء سلسلة النتيجة ثم تعيينها مرة واحدة */
+    var rh='';
+    rh+='<div class="space-y-3">';
+    rh+='<div class="flex justify-between items-center"><span class="text-sm text-mid">رقم الأعمال</span><span class="font-bold text-dark">'+fN(rev)+' درهم</span></div>';
+    rh+='<div class="flex justify-between items-center"><span class="text-sm text-mid">النظام</span><span class="badge '+(sys==='المنصة'?'badge-active':'badge-pending')+'">'+sys+' ('+rate*100+'%)</span></div>';
+    if(sys==='الحصة'){
+        rh+='<div class="flex justify-between items-center"><span class="text-sm text-mid">المصاريف</span><span class="font-bold text-dark">'+fN(exp)+' درهم</span></div>';
+    }
+    rh+='<div class="flex justify-between items-center"><span class="text-sm text-mid">الضريبة المستحقة</span><span class="font-bold text-copper text-lg">'+fN(tax)+' درهم</span></div>';
+    rh+='<div class="flex justify-between items-center"><span class="text-sm text-mid">الصافي بعد الضريبة</span><span class="font-bold text-green-700 text-lg">'+fN(net)+' درهم</span></div>';
+    if(over){
+        rh+='<div class="danger-banner mt-3"><i class="fas fa-exclamation-circle text-red-600"></i><div><strong>تنبيه:</strong> تجاوز السقف 500,000 درهم!</div></div>';
+    }
+    rh+='<div class="flex justify-between items-center text-xs text-mid"><span>نسبة فعلية</span><span>'+(rev>0?(tax/rev*100).toFixed(2):0)+'%</span></div>';
+    rh+='</div>';
+    resEl.innerHTML=rh;
+
+    /* مقارنة */
+    var taxM=Math.round(rev*0.01);
+    var taxH=Math.round(rev*0.005);
+    var ch='';
+    ch+='<div class="space-y-4">';
+    ch+='<div class="p-4 rounded-xl '+(sys==='المنصة'?'border-2 border-copper bg-copper/5':'border border-sand')+'"><div class="flex justify-between items-center mb-2"><span class="font-bold text-sm">المنصة (1%)</span><span class="text-copper font-extrabold">'+fN(taxM)+' درهم</span></div><div class="progress-bar-bg"><div class="progress-bar-fill bg-copper" style="width:'+Math.min(taxM/Math.max(rev,1)*100*10,100)+'%"></div></div><p class="text-xs text-mid mt-1">صافي: '+fN(rev-taxM)+' درهم</p></div>';
+    ch+='<div class="p-4 rounded-xl '+(sys==='الحصة'?'border-2 border-copper bg-copper/5':'border border-sand')+'"><div class="flex justify-between items-center mb-2"><span class="font-bold text-sm">الحصة (0.5%)</span><span class="text-copper font-extrabold">'+fN(taxH)+' درهم</span></div><div class="progress-bar-bg"><div class="progress-bar-fill bg-mid" style="width:'+Math.min(taxH/Math.max(rev,1)*100*10,100)+'%"></div></div><p class="text-xs text-mid mt-1">صافي: '+fN(rev-taxH)+' درهم</p></div>';
+    var sv=Math.abs(taxM-taxH);
+    ch+='<div class="success-banner"><i class="fas fa-piggy-bank text-green-600 text-xl"></i><div><strong>الفرق:</strong> '+fN(sv)+' درهم بين النظامين. '+(taxM<taxH?'المنصة':'الحصة')+' أفضل في حالتك.</div></div>';
+    ch+='</div>';
+    cmpEl.innerHTML=ch;
+}
+
+/* === معلوماتي === */
+function rCInfo(){var c=gC(curC);if(!c)return;document.getElementById('cPerInfo').innerHTML=iI('اللقب',c.ln)+iI('الاسم',c.fn)+iI('CIN',c.cin)+iI('الميلاد',fD(c.bd))+iI('المكان',c.bp)+iI('الجنسية',c.nat)+iI('العنوان',c.addr)+iI('الهاتف',c.ph)+iI('البريد',c.em);document.getElementById('cAeInfo').innerHTML=iI('بطاقة AE',c.aeCard)+iI('التسجيل',fD(c.aeReg))+iI('الانتهاء',fD(c.aeExp))+iI('النشاط',c.act)+iI('IF',c.ifN)+iI('الضرائب',c.taxC)+iI('CNSS',c.cnss)+iI('النظام',c.taxSys+' ('+tR(c.taxSys)*100+'%)')+iI('المقدر',fN(c.estRev)+' درهم');var st=sSt(c.sub.e);document.getElementById('cSubInfo').innerHTML=iI('المدة',c.sub.dur+' أشهر')+iI('المبلغ',fN(c.sub.pr)+' درهم')+iI('البداية',fD(c.sub.s))+iI('النهاية',fD(c.sub.e))+iI('الأيام',dDiff(new Date(),new Date(c.sub.e))+' يوم')+iI('الحالة','<span class="badge '+sBd(st)+'">'+sLb(st)+'</span>')}
+
+/* === كلمة المرور === */
+function chgPwd(e){e.preventDefault();var c=gC(curC);if(!c)return false;var o=document.getElementById('pO').value,n=document.getElementById('pN').value,cf=document.getElementById('pC').value;if(o!==c.pw){toast('كلمة المرور الحالية خاطئة','error');return false}if(n.length<6){toast('6 أحرف على الأقل','error');return false}if(n!==cf){toast('غير متطابقتين','error');return false}c.pw=n;document.getElementById('pO').value='';document.getElementById('pN').value='';document.getElementById('pC').value='';toast('تم تغيير كلمة المرور','success');return false}
+
+/* === الاتصال === */
+function sendMsg(e){e.preventDefault();var s=document.getElementById('msgSubj').value,m=document.getElementById('msgTxt').value;if(!s){toast('اختر الموضوع','error');return false}if(!m.trim()){toast('اكتب رسالتك','error');return false}document.getElementById('msgSubj').value='';document.getElementById('msgTxt').value='';toast('تم إرسال رسالتك بنجاح','success');return false}
+
+/* === تهيئة === */
+document.addEventListener('DOMContentLoaded',function(){var td=new Date();clients.forEach(function(c){c.decls.forEach(function(d){if(d.st==='waiting'&&new Date(d.dl)<td)d.st='late'})});document.getElementById('loginEmail').focus()});
+</script>
+</body>
+</html>
